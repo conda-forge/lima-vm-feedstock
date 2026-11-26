@@ -2,6 +2,9 @@
 
 set -o xtrace -o nounset -o pipefail -o errexit
 
+mkdir -p ${PREFIX}/bin
+mkdir -p ${PREFIX}/share
+
 # Delete incorrect codesign binary from BUILD_PREFIX so host provided one is used instead
 rm -rf ${BUILD_PREFIX}/bin/codesign
 ln -sf /usr/bin/codesign ${BUILD_PREFIX}/bin/codesign
@@ -10,7 +13,9 @@ ln -sf /usr/bin/codesign ${BUILD_PREFIX}/bin/codesign
 export GOFLAGS=${GOFLAGS/-buildmode=pie/}
 
 make VERSION=${PKG_VERSION} CC=${CC} binaries
-cp -a _output/. "${PREFIX}/"
+cp -a _output/bin/* ${PREFIX}/bin
+cp -a _output/share/* ${PREFIX}/share
+cp -a _output/libexec/* ${PREFIX}/libexec
 
 if [[ ${target_platform} == ${build_platform} ]]; then
     make VERSION=${PKG_VERSION} CC=${CC} manpages
