@@ -13,8 +13,9 @@ ln -sf /usr/bin/codesign ${BUILD_PREFIX}/bin/codesign
 export GOFLAGS=${GOFLAGS/-buildmode=pie/}
 
 make VERSION=${PKG_VERSION} CC=${CC} binaries
-cp -r _output/bin/* ${PREFIX}/bin
-cp -r _output/share/* ${PREFIX}/share
+cp -a _output/bin/* ${PREFIX}/bin
+cp -a _output/share/* ${PREFIX}/share
+cp -a _output/libexec/* ${PREFIX}/libexec
 
 if [[ ${target_platform} == ${build_platform} ]]; then
     make VERSION=${PKG_VERSION} CC=${CC} manpages
